@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة الإدارة | مكتبتي التعليمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="admin-header">
+  <nav class="container nav">
+    <a href="index.html" class="brand">📚 مكتبتي التعليمية</a>
+    <a href="index.html" class="admin-link">عرض الموقع</a>
+  </nav>
+</header>
+
+<main class="container admin-main">
+  <section id="loginSection" class="panel auth">
+    <h1>دخول الإدارة</h1>
+    <form id="loginForm" class="form">
+      <label>البريد الإلكتروني<input id="email" type="email" required></label>
+      <label>كلمة المرور<input id="password" type="password" required minlength="6"></label>
+      <button class="primary" type="submit">تسجيل الدخول</button>
+    </form>
+    <div id="loginMessage" class="message hidden"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="dashboard-head">
+      <div><h1>لوحة الإدارة</h1><p id="adminEmail"></p></div>
+      <button id="logoutBtn" class="danger">تسجيل الخروج</button>
+    </div>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2 id="formTitle">إضافة ملف جديد</h2>
+        <button id="cancelEdit" class="link-btn hidden">إلغاء التعديل</button>
+      </div>
+
+      <form id="uploadForm" class="form">
+        <input id="editingId" type="hidden">
+        <label>اسم الملف<input id="title" type="text" required maxlength="120"></label>
+        <label>الوصف<textarea id="description" required maxlength="500"></textarea></label>
+
+        <div class="two">
+          <label>القسم
+            <select id="category" required>
+              <option value="">اختاري</option>
+              <option>أوراق عمل</option><option>عروض تقديمية</option><option>اختبارات</option>
+              <option>فيديوهات</option><option>ملفات قابلة للطباعة</option><option>ملفات متنوعة</option>
+            </select>
+          </label>
+          <label>النوع
+            <select id="type" required>
+              <option value="">اختاري</option>
+              <option>PDF</option><option>DOCX</option><option>PPTX</option><option>XLSX</option>
+              <option>JPG</option><option>PNG</option><option>MP4</option><option>ZIP</option>
+            </select>
+          </label>
+        </div>
+
+        <label>صورة الغلاف<input id="cover" type="file" accept=".jpg,.jpeg,.png"></label>
+        <label>الملف التعليمي<input id="resource" type="file" accept=".pdf,.docx,.pptx,.xlsx,.jpg,.jpeg,.png,.mp4,.zip"></label>
+        <label class="check"><input id="published" type="checkbox" checked> إظهار الملف للزوار</label>
+
+        <div id="progressWrap" class="progress-wrap hidden">
+          <div class="progress-info"><span id="progressText">جارٍ الرفع</span><span id="progressPercent">0%</span></div>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+
+        <button id="submitBtn" class="primary" type="submit">رفع ونشر الملف</button>
+      </form>
+      <div id="uploadMessage" class="message hidden"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>الملفات</h2><span id="adminCount" class="count">0</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الملف</th><th>القسم</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
